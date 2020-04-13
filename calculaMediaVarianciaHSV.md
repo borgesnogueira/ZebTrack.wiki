@@ -13,7 +13,7 @@ Um desses movimentos é quando os peixes se deslocam em retas concorrentes. No p
 
 Assim se torna necessário uma forma de diferenciar os indivíduos. Dentre algumas possibilidades, utilizaremos um critério de cor.
 
-# Critério de cor: médias e variâncias
+## Critério de cor: médias e variâncias
 
 Ora, apesar de ser interessante utilizarmos cor pra diferenciar indivíduos (principalmente quando os animais têm cores muito distintas, como azul e vermelho), muitos fatores podem influenciar a leitura da imagem efeituada pela câmera. Isso faz com que os valores de cores lidos pelo software variem.
 
@@ -36,7 +36,7 @@ Ora, apesar de ser interessante utilizarmos cor pra diferenciar indivíduos (pri
         r,g,b = [0, 0, 255]
 ```  
 
-A solução para lidar com valores que variam aleatoriamente é utilizar um método estatístico. Ao computarmos as médias e variâncias das cores, para cada peixe, capturamos o comportamento aleatório das leituras. 
+A solução para lidar com valores que variam aleatoriamente é utilizar um método estatístico. Ao computarmos as médias e variâncias das cores, para cada peixe, capturamos o comportamento aleatório das leituras. Com as médias, temos como identificar quantitativamente cada um (estimando a cor dele: por exemplo, azul). A variância expressa como tal cor varia (o expectro de azul, por exemplo). 
 
 # Como usar
 
@@ -45,3 +45,31 @@ O usuário define um intervalo de tempo (através das variáveis ```tempo_final`
 Note que a função realiza a calibração dos detectores dos peixes através das cores. Ela cria identificadores para cada peixe, os quais, depois, serão utilizados para os rastrear (a partir de suas cores). Esse identificadores são as médias e as variâncias para cada peixe com cor notável.
 
 # Como funciona
+
+## inicialização de algumas variáveis
+No início do código temos a inicialização das variáveis que auxiliam o software a encontrar a posição do peixe (```dicax``` e ```dicay```) como -1. Também se inicializa vetores para guardarem a posição imediatamente anterior de cada peixe (ou seja, as posições dos peixes no frame anterior), os quais são os ```pxant``` e ```pyant``` (**p**osição **x**/**y** **ant**erior).
+
+## recuperação de frames
+Logo após tal inicialização, utiliza-se os tempos inicial e final do intervalo, informados pelo usuário, para recuperar todos os frames do vídeo (os quais estão no intervalo definido). Além disso, registra-se quantas imagens existem (```length_frames_video```). 
+
+É importante notar que _frame_inicial_ e _frame_final_ se refere a um número de _frame_ numa sequência. Por exemplo: 
+
+```
+> frame_inicial
+     654
+> frame_final
+     988
+```
+
+, enquanto que os tempos inseridos pelo usuário são instantes em unidades de _minutos:segundos_ . 
+
+O último detalhe antes de entrarmos na **que diabos de processamento realiza-se em seguida?** é o alocamento de variáveis para **não sei pra quê**.
+
+## Loop Principal
+
+O primeiro passo do loop principal é transformar os frames dos vídeos em matrizes _double_, cujo espaço de cor é baseado em tons de cinza.
+
+## HSV
+O espaço de cores [HSV](https://www.lifewire.com/what-is-hsv-in-design-1078068) é utilizado. Uma dica de como funciona pode ser visto abaixo:
+
+![HSV_cone](https://www.researchgate.net/profile/Ravindran_G/publication/321126312/figure/fig1/AS:561582682722304@1510903153364/llustration-of-the-HSV-Color-Space-B-Color-Feature-Extraction-Color-feature-is-extracted.png)
