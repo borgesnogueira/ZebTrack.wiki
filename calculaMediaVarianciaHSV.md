@@ -63,7 +63,7 @@ Logo após tal inicialização, utiliza-se os tempos inicial e final do interval
 
 , enquanto que os tempos inseridos pelo usuário são instantes em unidades de _minutos:segundos_ . 
 
-O último detalhe antes de explicarmos na próxima etapa é o alocamento de trê s variáveis:```mediaTOTAL```,```mediaFrameIndividual``` e ```quantidade_pixeis```. É importante realizar um alocamento prévio para não atrasarmos o processamento do MATLAB. Para entender-se a necessidade delas, deve-se considerar que, o objetivo do código em questão é extrair estimadores da distribuição aleatória de cores. Ora, as cores não variam apenas entre os frames, mas também ao longo do corpo do animal (devido a uma sombra, por exemplo). Assim sendo, utiliza-se ```mediaTOTAL``` e ```quantidade_pixeis```para se estimar a média espacial de )
+O último detalhe antes de explicarmos na próxima etapa é o alocamento de trê s variáveis:```mediaTOTAL```,```mediaFrameIndividual``` e ```quantidade_pixeis```. É importante realizar um alocamento prévio para não atrasarmos o processamento do MATLAB. Para entender-se a necessidade delas, deve-se considerar que, o objetivo do código em questão é extrair estimadores da distribuição aleatória de cores. Ora, as cores não variam apenas entre os frames, mas também ao longo do corpo do animal (devido a uma sombra, por exemplo). Assim sendo, utiliza-se ```mediaTOTAL``` e ```quantidade_pixeis```para se estimar a cor que cada peixe, em média (espacial, ou seja, a cor média do seu corpo), apresenta em cada frame. A variável ```mediaFrameIndividual``` é auxiliar do processo.
 
 ## Loop Principal
 
