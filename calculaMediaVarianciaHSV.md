@@ -69,6 +69,8 @@ O último detalhe antes de explicarmos na próxima etapa é o alocamento de trê
 
 O primeiro passo do loop principal é transformar os frames dos vídeos em matrizes _double_, cujo espaço de cor é baseado em tons de cinza.
 
+Logo após isso, utiliza-se a função ```extractnblobs``` para se calcular alguns parâmetros necessários para as operações seguintes. Por exemplo, ```wframe_log```, que é a imagem binária (pós-processada) que indica onde os peixes podem estar, no frame.
+
 ## HSV
 O espaço de cores [HSV](https://www.lifewire.com/what-is-hsv-in-design-1078068) é utilizado. Uma dica de como funciona pode ser visto abaixo:
 
