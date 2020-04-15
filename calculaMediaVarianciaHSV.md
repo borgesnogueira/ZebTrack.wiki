@@ -71,7 +71,23 @@ O primeiro passo do loop principal é transformar os frames dos vídeos em matri
 
 Logo após isso, utiliza-se a função ```extractnblobs``` para se calcular alguns parâmetros necessários para as operações seguintes. Por exemplo, ```wframe_log```, que é a imagem binária (pós-processada) que indica onde os peixes podem estar, no frame.
 
-## HSV
-O espaço de cores [HSV](https://www.lifewire.com/what-is-hsv-in-design-1078068) é utilizado. Uma dica de como funciona pode ser visto abaixo:
+O próximo passo, a seguir, é aplicar o [Filtro de Kalman](https://pt.wikipedia.org/wiki/Filtro_de_Kalman). É necessário executar esse passo nesse momento para que o código como um todo funcione corretamente.
+**_É interessante entender porque certos trechos são necessários pra poder chamar funções depois. Isto é, existe a necessidade de se executar certos trechos de código antes de chamar determinadas funções. Por que isso? Não sabemos ainda_**.
+
+Logo após a aplicação do Filtro de Kalman, utiliza-se a função ```associateeuclid```, a qual associa cada peixe ao blob mais próximo (segundo uma distância euclidiana).
+
+Após concluído, transforma-se o frame atual do espaço de cores ```rgb``` para ```hsv```. O que é e porque se usa pode ser lido abaixo:
+
+### HSV
+O espaço de cores [HSV](https://www.lifewire.com/what-is-hsv-in-design-1078068) é utilizado pois a informação de cor fica contida em um escalar, ao invés de um vetor. Uma dica de como funciona pode ser visto abaixo:
 
 ![HSV_cone](https://www.researchgate.net/profile/Ravindran_G/publication/321126312/figure/fig1/AS:561582682722304@1510903153364/llustration-of-the-HSV-Color-Space-B-Color-Feature-Extraction-Color-feature-is-extracted.png)
+
+##
+
+Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no início ocorre o tratamento da descontinuidade das cores no sistema HSV
+
+### Descontinuidade no sistema HSV
+explicar depois
+##
+
