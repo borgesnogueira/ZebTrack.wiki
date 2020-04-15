@@ -85,9 +85,13 @@ O espaço de cores [HSV](https://www.lifewire.com/what-is-hsv-in-design-1078068)
 
 ##
 
-Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no início ocorre o tratamento da descontinuidade das cores no sistema HSV
+Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no início aloca-se as variáveis para serem usadas no tratamento da descontinuidade das cores no sistema HSV. São elas: ```flag_amostrando``` , ```conta_amostrando``` , ```quad14``` , ```quad23``` e ```quad_usado```.
 
 ### Descontinuidade no sistema HSV
-explicar depois
+Como visto logo acima, o sistema HSV separa as cores em tom (_hue_ , ou seja, se é vermelho, roxo, laranja, etc.); saturação (_saturation_ , se a cor é mais esbranquiçada ou mais _forte_) e valor (_value_, se a cor é mais escura ou não). Vamos focar no tom, pois é com ele que vamos trabalhar. Para a [interpretação do MATLAB](https://www.mathworks.com/help/matlab/ref/rgb2hsv.html#d120e1079720), ele varia de 0 a 1, percorrendo o círculo de cores. Tais extremidades (0 e 1) representam o vermelho, e chamamos esse ponto de descontinuidade. Ou seja, um local em que a mesma cor possui valores distintos. 
+
+Vamos supor que estamos iterando na região em que acredita-se que existe um peixe (isto é, num determinado blob), e que sua cor está próxima da cor vermelha. Por simplicidade, suponha que existam apenas 2 pixels. Ora, se o tom do primeiro for 0.1 e o tom do segundo for de 0.99 (note que ambos vermelhos, pela forma de representação do MATLAB), a sua média será de 0.545. Para o sistema isso é uma cor próxima do verde! Assim, é necessário uma forma de "driblar" esse problema. Para tanto, move-se a descontinuidade.
+
+**_explicar como funciona o movimento da descontinuidade_**
 ##
 
