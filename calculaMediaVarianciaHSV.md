@@ -93,3 +93,5 @@ Logo após a aplicação do Filtro de Kalman, utiliza-se a função ```associate
 Após concluído, transforma-se o frame atual do espaço de cores ```rgb``` para ```hsv```. O que é e porque se usa pode ser lido na seção "Observações Externas".
 
 Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no início aloca-se as variáveis para serem usadas no tratamento da descontinuidade das cores no sistema HSV. São elas: ```flag_amostrando``` , ```conta_amostrando``` , ```quad14``` , ```quad23``` e ```quad_usado```.
+
+No momento de percorrer a _Bounding Box_ , iremos adequar a variável responsável por guardar essa informação (```caixa```). Ora, trata-se de posições e dimensões (das _boxes_) em uma perspectiva discreta (pixels na tela). Entretanto, o processo que as geram retornam valores em ponto flutuante. Assim, temos que arredondar. 
