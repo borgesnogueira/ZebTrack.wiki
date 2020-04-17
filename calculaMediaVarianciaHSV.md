@@ -79,7 +79,7 @@ Logo após tal inicialização, utiliza-se os tempos inicial e final do interval
 
 O último detalhe antes de explicarmos na próxima etapa é o alocamento de trê s variáveis:```mediaTOTAL```,```mediaFrameIndividual``` e ```quantidade_pixeis```. É importante realizar um alocamento prévio para não atrasarmos o processamento do MATLAB. Para entender-se a necessidade delas, deve-se considerar que, o objetivo do código em questão é extrair estimadores da distribuição aleatória de cores. Ora, as cores não variam apenas entre os frames, mas também ao longo do corpo do animal (devido a uma sombra, por exemplo). Assim sendo, utiliza-se ```mediaTOTAL``` e ```quantidade_pixeis```para se estimar a cor que cada peixe, em média (espacial, ou seja, a cor média do seu corpo), apresenta em cada frame. A variável ```mediaFrameIndividual``` é auxiliar do processo.
 
-## Loop Principal
+## Loop Principal : _para todos os frames_
 
 O primeiro passo do loop principal é transformar os frames dos vídeos em matrizes _double_, cujo espaço de cor é baseado em tons de cinza.
 
@@ -92,6 +92,10 @@ Logo após a aplicação do Filtro de Kalman, utiliza-se a função ```associate
 
 Após concluído, transforma-se o frame atual do espaço de cores ```rgb``` para ```hsv```. O que é e porque se usa pode ser lido na seção "Observações Externas".
 
-Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no início aloca-se as variáveis para serem usadas no tratamento da descontinuidade das cores no sistema HSV. São elas: ```flag_amostrando``` , ```conta_amostrando``` , ```quad14``` , ```quad23``` e ```quad_usado```.
+### _Percorrendo animal a animal_
 
-No momento de percorrer a _Bounding Box_ , iremos adequar a variável responsável por guardar essa informação (```caixa```). Ora, trata-se de posições e dimensões (das _boxes_) em uma perspectiva discreta (pixels na tela). Entretanto, o processo que as geram retornam valores em ponto flutuante. Assim, temos que arredondar. 
+Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no início aloca-se as variáveis para serem usadas no tratamento da descontinuidade das cores no sistema HSV. São elas: ```flag_amostrando``` , ```conta_amostrando``` , ```quad14``` , ```quad23``` e ```quad_usado```. 
+
+#### _Percorrendo a bounding box (pixel a pixel)_
+
+No momento de percorrer a _Bounding Box_ , iremos adequar a variável responsável por guardar essa informação (```caixa```). Ora, trata-se de posições e dimensões (das _boxes_) em uma perspectiva discreta (pixels na tela). Entretanto, o processo que as geram retornam valores em ponto flutuante. Assim, temos que arredondar. Logo depois é necessário passar por uma operação _max, min_ . Isto garante que o processo 
