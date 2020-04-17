@@ -98,4 +98,4 @@ Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no in
 
 #### _Percorrendo a bounding box (pixel a pixel)_
 
-No momento de percorrer a _Bounding Box_ , iremos adequar a variável responsável por guardar essa informação (```caixa```). Ora, trata-se de posições e dimensões (das _boxes_) em uma perspectiva discreta (pixels na tela). Entretanto, o processo que as geram retornam valores em ponto flutuante. Assim, temos que arredondar. Logo depois é necessário passar por uma operação _max, min_ . Isto garante que o processo 
+No momento de percorrer a _Bounding Box_ , iremos adequar a variável responsável por guardar essa informação (```caixa```). Ora, trata-se de posições e dimensões (das _boxes_) em uma perspectiva discreta (pixels na tela). Entretanto, o processo que as geram retornam valores em ponto flutuante. Assim, temos que arredondar. Logo depois é necessário passar por uma operação _max, min_ . Isto faz com que o iterador ``m = round(caixa(animal_k,coordenada == 2))``` comece em 1.
