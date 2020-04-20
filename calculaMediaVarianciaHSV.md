@@ -101,4 +101,4 @@ Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no in
 No momento de percorrer a _Bounding Box_ , iremos adequar a variável responsável por guardar essa informação (```caixa```). Ora, trata-se de posições e dimensões (das _boxes_) em uma perspectiva discreta (pixels na tela). Entretanto, o processo que as geram retornam valores em ponto flutuante. Assim, temos que arredondar. Logo depois é necessário passar por uma operação _max, min_ . Isto faz com que o iterador ```m = round(caixa(animal_k,coordenada == 2))``` comece em 1.
 
 Dado a necessidade de se tratar a descontinuidado do _Hue_ , é necessário se realizar uma amostragem para se verificar o quadrante em que as cores recaem. Após uma dada transformada (se for necessária), soma-se o valor à média. O cerne do cômputo dos _labels_ se encontra nesse trecho. Em outras palavras: testar o quadrante (somando número arbitrário); aplicação da transformada; somar o valor à média, se não tratar-se de um valor ```NaN```.
-
+**_Ainda não entendi o que ocorre entre as linhas 108 e 174_**
