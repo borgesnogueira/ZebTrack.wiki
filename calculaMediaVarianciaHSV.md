@@ -104,3 +104,6 @@ Dado a necessidade de se tratar a descontinuidado do _Hue_ , é necessário se r
 **_Ainda não entendi o que ocorre entre as linhas 108 e 174_**
 
 Logo após o mencionado cálculo, tira-se o valor médio da cor encontrada: ```mediaFrameIndividual =  mediaFrameIndividual/sizeOfBlob;``` e atribui esse valor a mediaTOTAL(k,i) de forma que a mediaTOTAL do peixe k no frame i é o valor médio da cor calculada na área correspondente ao peixe: ```mediaTOTAL(k, i) = mediaFrameIndividual;```. Por fim, prepara-se a variável pra recomeçar o processo: ```mediaFrameIndividual = 0;```.
+##
+
+Após concluído esse processo, é retornado ao usuário (através de um relatório no _console_) a quantidade dos pixels encontrados para cada peixe em cada frame.
