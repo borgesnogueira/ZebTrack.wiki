@@ -13,3 +13,9 @@ Como visto logo acima, o sistema HSV separa as cores em tom (_hue_ , ou seja, se
 Vamos supor que estamos iterando na região em que acredita-se que existe um peixe (isto é, num determinado blob), e que sua cor está próxima da cor vermelha. Por simplicidade, suponha que existam apenas 2 pixels. Ora, se o tom do primeiro for 0.1 e o tom do segundo for de 0.99 (note que ambos vermelhos, pela forma de representação do MATLAB), a sua média será de 0.545. Para o sistema isso é uma cor próxima do verde! Assim, é necessário uma forma de "driblar" esse problema. Para tanto, move-se a descontinuidade.
 
 **_explicar como funciona o movimento da descontinuidade_**
+
+## Por que limitar o _Value_ ?
+
+Note que o valor numérico de _Value_ (o qual varia de 0 a 1) indica o quanto a cor fica acinzentada. A variação de _Value_ mostra se um azul é claro ou escuro, por exemplo.
+
+Assim sendo, se o _Value_ for muito próximo de 0, os tons se tornam indistintos. Isso pode ser observado na figura acima. Logo, torna se importante explicitar-se um limite mínimo de _value_ de forma que os tons sejam diferenciáveis.
