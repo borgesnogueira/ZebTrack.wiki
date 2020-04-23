@@ -80,7 +80,7 @@ Após concluído, transforma-se o frame atual do espaço de cores ```rgb``` para
 
 ### _Percorrendo animal a animal_
 
-Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no início aloca-se as variáveis para serem usadas no tratamento da descontinuidade das cores no sistema HSV. São elas: ```flag_amostrando``` , ```conta_amostrando``` , ```quad14``` , ```quad23``` e ```quad_usado```. 
+Agora pode-se dar início ao cálculo da média de cor em cada frame. Logo no início aloca-se as variáveis para serem usadas no tratamento da descontinuidade das cores no sistema HSV. São elas: ```flag_amostrando``` , ```conta_amostrando``` , ```quad14``` , ```quad23```, ```quad_usado``` e ```sizeOfBlob```. 
 
 #### _Percorrendo a bounding box (pixel a pixel)_
 
