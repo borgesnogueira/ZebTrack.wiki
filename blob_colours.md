@@ -6,12 +6,11 @@
 
 # Como usar
 
-O usuário define o ```frame``` a ser analizado, além de passar algumas saídas da função ```extractnblobs``` (são essas ```cs```, ```cy```, ```radius```, ```boundingbox```, ```ndetect``` e ```wframe_log```) 
+O usuário define o ```frame``` a ser analizado, além de passar algumas saídas da função ```extractnblobs``` (são essas ```cs```, ```cy```, ```radius```, ```boundingbox```, ```ndetect``` - a qual é a quantidade de blobs detectados, aparentemente- e ```wframe_log```). As variáveis ```l``` e ```c```indicam as dimensões da tela (largura e comprimento). Por fim, a variável ```Intensidade``` indica limiares para _Value_. Caso deseje saber mais, a página [Observações Gerais](https://github.com/borgesnogueira/ZebTrack/wiki/Observa%C3%A7%C3%B5es-Gerais) trata-se do porquê limitar o _Value_.
 
- **_adicionar o resto da explicação_**
 
 # Como funciona
 
-## Inicialização de algumas variáveis
+## Alocamento e inicialização de algumas variáveis
 
-O início do código se dá com o alocamento de algumas variáveis: 
+O início do código se dá com o alocamento de algumas variáveis: ```cor_atual```, que irá receber as cores médias dos _blobs_ e ```mediaFrameIndividual```, a qual é auxiliar no processo de cálcula dessa média.
