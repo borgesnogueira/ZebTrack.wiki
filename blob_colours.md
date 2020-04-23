@@ -21,6 +21,8 @@ O frame, então representado no espaço de cores RGB, é convertido para o espa�
 
 ## Loop: para cada blob
 
+O primeiro passo é alocar-se as variáveis para serem usadas no tratamento da descontinuidade das cores no sistema HSV. São elas: ```amostrando```, ```conta_amostrando```, ```quad14```, ```quad23```, ```quad_usado``` e ```sizeOfBlob```.
+
 ### Percorrendo a _bounding box_
 
 ##
