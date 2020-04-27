@@ -97,5 +97,8 @@ Após concluído esse processo, é retornado ao programador (_log_ num relatóri
 
 Ora, sabe-se que a hipótese central do funcionamento do programa é que a média das médias e das variâncias das cores achadas em cada frame, para cada peixe, é um label válido. Já foi tirado a média das cores em cada frame, agora aloca-se previamente as variáveis que conterão as médias das médias: ```media = zeros(1, nanimais);``` e ```variancia = zeros(1, nanimais);``` . 
 
-O processamento das médias das médias e das variâncias ocorre peixe-a-peixe. 
+O processamento das médias das médias e das variâncias ocorre peixe-a-peixe.
+
+## Transformada Inversa 
+
 Devido à Transformada HSV, alguns valores podem se tornar negativos. Daí, dado que o valor numérico da tonalidade não pode ser negativo (lembre-se que o _hue_ varia de 0 a 1), basta aplicar a transformada inversa: soma-se o valor atual (negativo) a 1.
