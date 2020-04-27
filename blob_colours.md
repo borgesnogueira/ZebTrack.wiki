@@ -27,4 +27,9 @@ O primeiro passo é alocar-se as variáveis para serem usadas no tratamento da d
 
 ##
 
+No momento de percorrer a _Bounding Box_, iremos adequar a variável responsável por guardar essa informação (```boundingbox```). Ora, trata-se de posições e dimensões (das boxes) em uma perspectiva discreta (pixels na tela). Entretanto, o processo que as geram retornam valores em ponto flutuante. Assim, temos que arredondar. Logo depois é necessário passar por uma operação max, min . Isto faz com que o iterador ```m = round(boundingbox(animal_k,coordenada == 2))``` comece em 1.
+
+Dado a necessidade de se tratar a descontinuidado do _Hue_ , é necessário se realizar uma amostragem para se verificar o quadrante em que as cores recaem. Após uma dada transformada (se for necessária), soma-se o valor à média. O cerne do cômputo dos _labels_ se encontra nesse trecho. Em outras palavras: testar o quadrante (somando número arbitrário); aplicação da transformada; somar o valor à média, se não tratar-se de um valor ```NaN```.
+**_Ainda não entendi o que ocorre entre as linhas 108 e 134_**
+
 Logo após o mencionado cálculo, tira-se o valor médio da cor encontrada: mediaFrameIndividual = mediaFrameIndividual/sizeOfBlob; e atribui esse valor a ```cor_atual(k)``` de forma que na posição ```k``` está atribuído o valor médio da cor calculada no k-ésimo blob. Por fim, prepara-se a variável auxiliar pra recomeçar o processo: ```mediaFrameIndividual = 0;```.
