@@ -10,8 +10,6 @@ Um desses movimentos é quando os peixes se deslocam em retas concorrentes. No p
 
 Assim se torna necessário uma forma de diferenciar os indivíduos. Dentre algumas possibilidades, utilizaremos um [critério de cor](https://github.com/borgesnogueira/ZebTrack/wiki/Crit%C3%A9rio-de-cor:-m%C3%A9dias-e-vari%C3%A2ncias). 
 
-Quando foi criado, o propóstito do ```blob_colours``` era ser uma função auxiliar do ```calculaMediaVarianciaHSV``` (inclusive muitas coisas são repetidas entre as duas funções). Mas acabou se tornando redundante, pois a função ```calculaMediaVarianciaHSV```possui os mesmo cálculos que ```blob_colours```. Assim, ```blob_colours``` se tornou útil para **_falta colocar para que é utilizado_**
-
 # Como usar
 
 O usuário define o ```frame``` a ser analizado, além de passar algumas saídas da função ```extractnblobs``` (são essas ```cs```, ```cy```, ```radius```, ```boundingbox```, ```ndetect``` - a qual é a quantidade de blobs detectados, aparentemente- e ```wframe_log```). As variáveis ```l``` e ```c```indicam as dimensões da tela (largura e comprimento). Por fim, a variável ```Intensidade``` indica limiares para _Value_. Caso deseje saber mais, a página [Observações Gerais](https://github.com/borgesnogueira/ZebTrack/wiki/Observa%C3%A7%C3%B5es-Gerais) trata-se do porquê limitar o _Value_. 
