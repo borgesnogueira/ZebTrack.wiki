@@ -8,8 +8,9 @@ Até antes da existência do reconhecimento via proximidade de cor, o Zebtrack r
 
 Um desses movimentos é quando os peixes se deslocam em retas concorrentes. No ponto de encontro das retas eles não prosseguem, mas se desviam. Isso faz com que o software troque as labels relativas a cada animal.
 
-Assim se torna necessário uma forma de diferenciar os indivíduos. Dentre algumas possibilidades, utilizaremos um critério de cor. Tal critério de cor pode ser 
+Assim se torna necessário uma forma de diferenciar os indivíduos. Dentre algumas possibilidades, utilizaremos um [critério de cor](https://github.com/borgesnogueira/ZebTrack/wiki/Crit%C3%A9rio-de-cor:-m%C3%A9dias-e-vari%C3%A2ncias). 
 
+Quando foi criado, o propóstito do ```blob_colours``` era ser uma função auxiliar do ```calculaMediaVarianciaHSV``` (inclusive muitas coisas são repetidas entre as duas funções). Mas acabou se tornando redundante, pois a função ```calculaMediaVarianciaHSV```possui os mesmo cálculos que ```blob_colours```. Assim, ```blob_colours``` se tornou útil para **_falta colocar para que é utilizado_**
 
 # Como usar
 
