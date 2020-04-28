@@ -13,6 +13,8 @@ Um desses movimentos é quando os peixes se deslocam em retas concorrentes. No p
 
 Assim se torna necessário uma forma de diferenciar os indivíduos. Dentre algumas possibilidades, utilizaremos um [critério de cor](https://github.com/borgesnogueira/ZebTrack/wiki/Crit%C3%A9rio-de-cor:-m%C3%A9dias-e-vari%C3%A2ncias).
 
+O funcionamento a nível global deve ser notado com clareza. O objetivo da aplicação do Zebtrack, é associar peixes (sobre o que queremos saber) a _blobs_ (o que, de fato, podemos saber). O critério de cor é útil pois iremos aplicar a distância de Mahalanobis. Assim, como queremos associar os peixes aos blobs corretamente, antes do rastreio começar, fazemos os cálculos de Média e Variância como descrito aqui.
+
 # Como usar
 
 O usuário define um intervalo de tempo (através das variáveis ```tempo_final``` e ```tempo_inicial```), no qual, de preferência, os peixes estejam separados espacialmente. o código contido em ```calculaMediaVarianciaHSV.m``` processa os quadros e retorna os vetores de média e variância de cor (relativas a cada animal).
