@@ -11,32 +11,7 @@ Até antes da existência do reconhecimento via proximidade de cor, o Zebtrack r
 
 Um desses movimentos é quando os peixes se deslocam em retas concorrentes. No ponto de encontro das retas eles não prosseguem, mas se desviam. Isso faz com que o software troque as _labels_ relativas a cada animal.
 
-Assim se torna necessário uma forma de diferenciar os indivíduos. Dentre algumas possibilidades, utilizaremos um critério de cor.
-
-## Critério de cor: médias e variâncias
-
-Ora, apesar de ser interessante utilizarmos cor pra diferenciar indivíduos (principalmente quando os animais têm cores muito distintas, como azul e vermelho), muitos fatores podem influenciar a leitura da imagem efeituada pela câmera. Isso faz com que os valores de cores lidos pelo software variem.
-
-```
- % as cores dos peixes não se repetem como abaixo
- % para todos os quadros nem em todos os vídeos.
-
-> peixe1.cor[quadro1]
-        r,g,b = [255, 0, 0]
-> peixe1.cor[quadro2]
-        r,g,b = [255, 0, 0]
-> peixe1.cor[quadro3]
-        r,g,b = [255, 0, 0]
-
-> peixe2.cor[quadro1]
-        r,g,b = [0, 0, 255]
-> peixe2.cor[quadro2]
-        r,g,b = [0, 0, 255]
-> peixe2.cor[quadro3]
-        r,g,b = [0, 0, 255]
-```  
-
-A solução para lidar com valores que variam aleatoriamente é utilizar um método estatístico. Ao computarmos as médias e variâncias das cores, para cada peixe, capturamos o comportamento aleatório das leituras. Com as médias, temos como identificar quantitativamente cada um (estimando a cor dele: por exemplo, azul). A variância expressa como tal cor varia (o expectro de azul, por exemplo). 
+Assim se torna necessário uma forma de diferenciar os indivíduos. Dentre algumas possibilidades, utilizaremos um [critério de cor](https://github.com/borgesnogueira/ZebTrack/wiki/Crit%C3%A9rio-de-cor:-m%C3%A9dias-e-vari%C3%A2ncias).
 
 # Como usar
 
