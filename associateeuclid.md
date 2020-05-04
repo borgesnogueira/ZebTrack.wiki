@@ -9,6 +9,8 @@ O código ```associateeuclid``` associa os peixes aos blobs, **para um frame ape
 
 # Como usar
 
+O usuário define a quantidade de blobs (```ndetect```, um valor escalar) e de animais (```nanimais```), além de algumas saídas importantes da função ```extractnblobs``` (sendo essas ```cx```, ```cy```, ```radius```, ```boundingbox```).As variáveis ```l``` e ```c``` indicam as dimensões da tela (largura e comprimento). A(s) posição(ões) atual(is) é(são) indicada(s) nas variáveis ```pxa``` e ```pya```. O vetor booleano ```detectado``` indica se os animais foram detectados. As variáveis ```dicax``` e ```dicay``` são utilizadas para corrigir a posição do peixe (são definidas pelo usuário). A variável ```caixa``` indica . Por fim, a variável ```frame``` é a imagem a ser analizada.
+
 O que o usuário coloca como ```input``` e o que recebe como ```output```.
 
 # Como funciona
