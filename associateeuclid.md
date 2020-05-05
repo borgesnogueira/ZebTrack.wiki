@@ -17,4 +17,7 @@ O que o usuário coloca como ```input``` e o que recebe como ```output```.
 
 # Como funciona
 
-explicar como funciona internamente. Lembre-se de colocar exemplos e tals.
+O primeiro passo é guardar (ao menos momentaneamente) as posições atual (```pxa``` e ```pya```) nos valores de saída ```pxn``` e ```pyn```. Pense nisso como uma espécie de "memória": guardamos uma "posição antiga mais recente lembrada". 
+
+Vale notar também que, se nenhum blob for detectado, o código termina. Esse é o próximo passo.
+
