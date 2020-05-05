@@ -21,3 +21,5 @@ O primeiro passo é guardar (ao menos momentaneamente) as posições atual (```p
 
 Vale notar também que, se nenhum blob for detectado, o código termina. Esse é o próximo passo.
 
+A próxima etapa é associar as posições atuais à dica (se houver). Ora, se ```dicax``` e ```dicay``` não forem ambos iguais a -1, algum dica foi dada. Logo, basta iterar _animal a animal_, e calcular-se a distância desse ser à dica. Ora, a menor distância indica qual animal se relaciona a dica dada.
+
