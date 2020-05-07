@@ -23,3 +23,7 @@ Vale notar também que, se nenhum blob for detectado, o código termina. Esse é
 
 A próxima etapa é associar as posições atuais à dica (se houver). Ora, se ```dicax``` e ```dicay``` não forem ambos iguais a -1, algum dica foi dada. Logo, basta iterar _animal a animal_, e calcular-se a distância desse ser à dica. Ora, a menor distância indica qual animal se relaciona a dica dada.
 
+Aloca-se o vetor ```blobdetectado```, com valores inicialmente nulos para cada blob detectado (```ndetect```). Aloca-se, também, o vetor bidimensional ```md```, com dimensões _ndetect_ x _nanimais_.
+
+o vetor bidimensional ```md```, então, recebe as distâncias euclidianas entre todos os blobs e todos animais: ```md( j , k ) = distancia euclidiana entre um blob j e um animal k```.
+ 
