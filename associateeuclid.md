@@ -27,3 +27,4 @@ Aloca-se o vetor ```blobdetectado```, com valores inicialmente nulos para cada b
 
 o vetor bidimensional ```md```, então, recebe as distâncias euclidianas entre todos os blobs e todos animais: ```md( j , k ) = distancia euclidiana entre um blob j e um animal k```.
  
+Inicia-se, logo após, um processo iterativo, que irá permanecer em execução enquanto houverem animais ou blobs sem associação. Nessa condição (de falta de associação), o centro de massa do blob será associado com a posição do animal: ```<pxn(animal), pyn(animal)> = <cx(blob), cy(blob)>```.
