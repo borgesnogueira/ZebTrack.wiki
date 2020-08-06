@@ -52,7 +52,13 @@ Executa-se o código ```blob_colours_2```, seu resultado é convertido para _arr
 
 #
 
-Finalizados os frames do vídeo de calibração, ... 
+Finalizados o processamento dos frames do vídeo de calibração, o código do _kmeans_ é executado. Um de seus retornos define o retorno da função _centroids_. A variável ```idx``` retornada aloca as _labels_ de cada ponto. Isto é, a qual cluster cada linha do ```avg_vector_pra_cada_frame``` pertence. 
+
+Aloca-se a variável de retorno da função ```cov_matrices``` como um _cell array_ vazio e define-se a lista de _labels_ existentes.
+
+## Iterando _label a label_
+
+Para cada _label_ existente, calcula-se a matriz de covariância para os pontos que possuem tal _label_.  
 
 # Referências:
 
