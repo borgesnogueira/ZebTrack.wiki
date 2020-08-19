@@ -44,8 +44,18 @@ _[52 24.0 25] está mais próximo do centróide [72.8047 22.3412 30.9006]_
 
 _[0 0 0] está mais próximo do centróide [23.3055 25.0995 57.2719]_ 
 
-O que o usuário coloca como ```input``` e o que recebe como ```output```.
 
 # Como funciona
 
-explicar como funciona internamente. Lembre-se de colocar exemplos e tals.
+A primeira etapa do código é transformar o _data type_ do parâmetro ```bc2_avg_vector``` de ```cell``` para ```vector```. 
+
+Após concluída essa etapa, calcula-se a distância euclidiana entre todos os pontos a serem avaliados e todos os centróides, executando o comando ```pdist2()```. O resultado é armazenado em _D_. Da forma como o comando está sendo executado, o _elemento i,j_ da matriz D é a distância entre o ponto i e o centróide j. 
+
+Note que, por atribuirmos o _label_ do centróide mais próximo a cada um dos pontos, queremos determinar qual coluna possui menor valor pra cada linha. Para tanto, inverte-se a matriz D e executa-se ```min(D)```. Os índices dos menores valores é atribuído a I.
+
+Por fim, atribui-se a variável de retorno ```points_index``` a inversa de I.
+
+# Referências:
+* [Como achar as distâncias entre pontos - Fórum MATLAB](https://www.mathworks.com/matlabcentral/answers/336634-how-to-find-euclidean-distance-between-one-vector-and-many-other-vectors)
+* [Comando MATLAB para calcular as distâncias entre pontos](https://www.mathworks.com/help/stats/pdist2.html)
+* [Comando MATLAB para calcular os menores elementos de uma matriz](https://www.mathworks.com/help/matlab/ref/min.html)
