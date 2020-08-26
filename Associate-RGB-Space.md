@@ -3,7 +3,7 @@
 
 # Introdução
 
-Dar uma ideia do que levou a construir esse código (histórico). Base teórica e tals
+....
 
 
 # Como usar
