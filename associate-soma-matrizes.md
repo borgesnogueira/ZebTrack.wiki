@@ -3,7 +3,7 @@
 
 # Introdução
 
-O nosso objetivo é melhorar a associação _blob-peixe_, certo? Para tanto, podemos imaginar o seguinte cenário: dois peixes que se movem para posições próximas, e se encontram sob uma iluminação diferente. O processamento do ```extractnblobs``` gera  os blobs, e precisamos selecionar aqueles que melhor estimam as novas localizações do animal. 
+O nosso objetivo é melhorar a associação _blob-peixe_, certo? Para tanto, podemos imaginar o seguinte cenário: dois peixes que se movem para posições próximas, e se encontram sob uma iluminação diferente. O processamento do ```extractnblobs``` gera  os blobs, e precisamos selecionar aqueles que melhor estimam as novas localizações do animal (```pxn```/```pyn```). 
 
 Como é dito na documentação do [```blob_colours_2```](https://github.com/borgesnogueira/ZebTrack/wiki/Blob-Colours-2), o conceito de cor é introduzido como proposta de melhoria. Utiliza-se o [```calcula_centroids_cov_rgb```](https://github.com/borgesnogueira/ZebTrack/wiki/Calcula-Centroids-Cov-RGB) para se identificar cores médias de cada peixe, no espaço RGB.
 
