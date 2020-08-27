@@ -15,7 +15,13 @@ Ok, mas como definir tais matrizes? Note que existem, por definição, tantos ce
 
 # Como usar
 
-O que o usuário coloca como ```input``` e o que recebe como ```output```.
+O usuário define como ```input``` os seguintes valores:
+* ```bc2_avg_vector```: a saída do ```blob_colours_2``` (as cores encontradas para cada blob). Um _datatype cell_ com formato _#blobs x 3_ ;
+* ```centroids```: a saída de ```calcula_centroids_cov_rgb``` (centroides das nuvens de pontos no espaço RGB). Um _datatype mat_ com formato _nanimais x 3_;
+* ```cx```/```cy```: centróides das _boundingbox_, na imagem (não confundir com os centróides do espaço RGB). Dois objetos com formato _nanimais x 2_ e _datatype mat_; 
+* ```px_ant```/```py_ant```: as posições em que os peixes se encontravam, no quadro anterior. Dois objetos com formato _nanimais x 2_ e _datatype mat_. 
+
+O código retorna as estimativas das posições: ```pxn```/```pyn```. Dois  objetos com formato _nanimais x 2_ e _datatype mat_.
 
 # Como funciona
 
