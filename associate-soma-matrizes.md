@@ -25,4 +25,16 @@ O código retorna as estimativas das posições: ```pxn```/```pyn```. Dois  obje
 
 # Como funciona
 
-explicar como funciona internamente. Lembre-se de colocar exemplos e tals.
+A primeira etapa do código é transformar o data type do parâmetro bc2_avg_vector de cell para vector.
+
+Após concluída essa etapa, calcula-se a distância euclidiana entre todos os pontos a serem avaliados e todos os centróides, executando o comando pdist2(). O resultado é armazenado em ```D_cores```. Da forma como o comando está sendo executado, o elemento i,j da matriz ```D_cores``` é a distância entre o ponto RGB _i_ e o centróide _j_.
+
+Aloca-se na variável ```centroides_boundingbox``` uma matriz cujas colunas são as variáveis ```cx``` e ```cy```. Na variável ```pontos_anteriores_imagem``` a matriz composta por ```px_ant``` e ```py_ant```.
+
+Após concluída essa etapa, calcula-se a distância euclidiana entre todos os pontos anteriores e todos os centróides das _boundigbox_, executando o comando pdist2(). O resultado é armazenado em ```D_imagem```. Da forma como o comando está sendo executado, o elemento i,j da matriz ```D_cores``` é a distância entre o centróide da _boundingbox i_ e o ponto anterior _j_.
+
+Define-se uma matriz ```D``` como a soma de ```D_cores``` e ```D_imagem```. Aplica-se a função ```min(D,[],1)``` de forma a descobrir os menores valores entre as colunas. Por que assim? Lembre-se que queremos descobrir qual _boundingbox_ gera menos variação em relação ao _frame_ anterior (ou seja, maior proximidade na imagem e cor mais adequada). Para isso, precisamos identificar qual é o elemento para cada coluna. O resultado da aplicação da função de mínimo é registrado na variável I.
+
+Ora, a variável I indica quais linhas de ```centroides_boundingbox``` são as melhores estimativas das posições atuais dos peixes. Guarda-se esses valores em ```centroides_escolhidos```.
+
+A primeira coluna de ```centroides_escolhidos``` é armazenada em ```pxn``` e a segunda em ```pyn```.
