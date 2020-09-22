@@ -18,6 +18,8 @@ O código ```blob_colours_2``` é uma alternativa ao ```blob_colours``` por part
 
 O usuário define o ```frame``` a ser analizado, além de passar algumas saídas da função ```extractnblobs``` (são essas ```cx```, ```cy```, ```radius```, ```boundingbox```, ```ndetect``` - a qual é a quantidade de blobs detectados- e ```wframe_log``` - máscara binária). As variáveis ```l``` e ```c```indicam as dimensões da tela (largura e comprimento). Por fim, a variável ```value_threshold``` indica limiares para _Value_. Caso deseje saber mais, a página [Observações Gerais](https://github.com/borgesnogueira/ZebTrack/wiki/Observa%C3%A7%C3%B5es-Gerais) trata-se do porquê limitar o _Value_. 
 
+> Para o vídeo de calibração utilizado nos testes (favor pedir ao responsável pelo projeto), recomenda-se utilizar: value_threshold = 0.15; saturation_threshold = 0.5; how_many_replicates = 5. Os valores dos limiares foram definidos via inspeção com uma imagem-teste, e o parâmetro restante foi utilizado conforme um exemplo.
+
 A função retorna as médias das cores encontradas para cada _blob_ no frame inserido. Reiterando: essa média vem na forma de um vetor RGB para cada _blob_ detectado no ```frame```.
 
 
