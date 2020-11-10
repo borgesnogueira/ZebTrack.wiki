@@ -38,3 +38,52 @@ Define-se uma matriz ```D``` como a soma de ```D_cores``` e ```D_imagem```. Apli
 Ora, a variável I indica quais linhas de ```centroides_boundingbox``` são as melhores estimativas das posições atuais dos peixes. Guarda-se esses valores em ```centroides_escolhidos```.
 
 A primeira coluna de ```centroides_escolhidos``` é armazenada em ```pxn``` e a segunda em ```pyn```.
+
+# Exemplo
+
+Considere um experimento em que existem dois peixes que precisamos acompanhar. Os centróides das nuvens de pontos, no espaço de cores, possuem valores iguais a: ```[ 72.8047 22.3412 30.9006 ]``` (_C1_) e ```[ 23.3055 25.0995 57.2719 ]``` (_C2_). Suponha, também, que as posições passadas (isto é, posições no frame anterior) desses animais são ```[ 275.5008 272.0408 ]```(_E_) e ```[ 231.5912 289.9099 ]``` (_O_).
+
+Suponha que, para o frame atual, identificou-se três blobs. Para eles, temos os centróides dos boundingboxes: ```[287.3282 270.3820]``` (_a_), ```[282.0642 315.9358]``` (_i_) e ```[295.0000 322.0000]``` (_u_). Após a aplicação da função ```blob_colours_2```, são identificados, respectivamente, os seguintes valores médios de cor: ```[22 28.5 58.05]``` (_alpha_), ```[52 24 25]``` (_beta_) e ```[0 0 0]``` (_gamma_).
+
+> Atenção! Provavelmente esse valor de cor do vetor nulo foi obtido de um boundingbox inválido (nenhuma cor identificada).
+
+> Atenção! As legendas _alpha_, _gamma_, _beta_, _C1_, _C2_, _a_, _i_, _u_,_E_ e _O_ são arbitrárias e não carregam nenhum significado. Isto é, são nomenclaturas cuja única função é distinguir os objetos matemáticos (vetores, no caso) sendo manipulados.
+
+Ao definir as distâncias entre as cores das boundingboxes e os centróides no espaço de cores (isto é, ```D_cores```), temos o resultado:
+```
+>> D_cores
+ans = 
+[ 57.9322 3.7247
+  21.6888 43.1979
+  82.1858 66.7303]
+```
+
+Ao definir as distâncias entre os centróides das boundingboxes e os pontos anteriores (```D_imagem```):
+```
+>> D_imagem
+[ 11.9432 59.0589
+  44.3830 56.7879
+  53.6297 71.0665]
+```
+
+Para entendermos melhor como as distâncias são calculadas, vejamos as matrizes de distância como tabelas, em que cada elemento se refere a distância entre o objeto descrito na linha e o objeto descrito na coluna.
+
+Para ```D_cores```, temos nas linhas as cores das boundingboxes , enquanto que as colunas se referem aos centróides definidos no espaço RGB. A legenda para cada um desses objetos já foi definida acima.
+
+| cor dos boundingboxes/centroides no espaço de cor | _C1_ | _C2_ |
+|   :---:|   :---:|   :---:   |
+| _alpha_ | 57.9322  |   3.7247   |
+| _beta_ |    21.6888  | 43.1979  |
+| _gamma_ |   82.1858   | 66.7323   |
+
+Como ler essa matriz (ou tabela)? Ora. A distância da cor _alpha_ (um vetor RGB) ao centróide RGB _C1_ é 57.9322, enquanto que a distância da mesma cor ao centróide _C2_ vale 3.7247. Isso implica que a cor _alpha_ está mais próxima, no espaço de cores, do centróide _C1_ que do centróide _C2_.
+
+Para ```D_imagem```, temos nas linhas as posições dos centróides das boundingboxes no frame atual, enquanto que as colunas se referem às posições dos peixes definidos no frame imediatamente anterior. A legenda para cada um desses objetos já foi definida acima.
+
+| centróides das boundingboxes/posições anteriores| _E_ | _O_ |
+|   :---:|   :---:|   :---:   |
+| _a_ | 11.9432 |  59.0589 |
+| _i_ |    44.3830  | 56.7879  |
+| _u_ |   53.6297 | 71.0665 |
+
+Essa tabela pode ser lida da seguinte forma (por exemplo): a posição da boundingbox _a_ está mais próxima da posição anterior _E_ (distância vale 11.9432) que da posição _O_ (distância vale 59.0589).
