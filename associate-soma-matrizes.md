@@ -66,7 +66,7 @@ Ao definir as distâncias entre os centróides das boundingboxes e os pontos ant
   53.6297 71.0665]
 ```
 
-Para entendermos melhor como as distâncias são calculadas, vejamos as matrizes de distância como tabelas, em que cada elemento se refere a distância entre o objeto descrito na linha e o objeto descrito na coluna.
+Para entendermos melhor o que as matrizes acima significam, pensemos nelas como tabelas, em que cada elemento se refere a distância entre o objeto descrito na linha e o objeto descrito na coluna.
 
 Para ```D_cores```, temos nas linhas as cores das boundingboxes , enquanto que as colunas se referem aos centróides definidos no espaço RGB. A legenda para cada um desses objetos já foi definida acima.
 
