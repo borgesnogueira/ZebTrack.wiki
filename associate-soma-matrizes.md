@@ -55,7 +55,7 @@ Ao definir as distâncias entre as cores das boundingboxes e os centróides no e
 ans = 
 [ 57.9322 3.7247
   21.6888 43.1979
-  82.1858 66.7303]
+  82.1858 66.7323]
 ```
 
 Ao definir as distâncias entre os centróides das boundingboxes e os pontos anteriores (```D_imagem```):
