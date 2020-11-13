@@ -88,6 +88,10 @@ Para ```D_imagem```, temos nas linhas as posições dos centróides das bounding
 
 Essa tabela pode ser lida da seguinte forma (por exemplo): a posição da boundingbox _a_ está mais próxima da posição anterior _E_ (distância vale 11.9432) que da posição _O_ (distância vale 59.0589).
 
+> Atenção! O objetivo do cálculo que está sendo feito pela função ```associate_soma_matrizes``` é identificar quais centróides das boundingboxes devem ser utilizados como novas posições dos peixes, certo? Vamos focar na matriz ```D_imagem``` desse exemplo. Já vimos como cada elemento indica a distância entre as posições anteriores e as recentes. Ora, queremos dois centróides de boundingboxes apenas (pois sabemos que existem apenas dois animais no vídeo), e temos três. O que fazer? Escolher aqueles que estão mais próximos das posições anteriores. Para cada coluna devemos escolher os menores valores. A linha escolhida indica o centróide da boundingbox a ser escolhido. Note que uma linha não pode ser escolhida duas vezes! Para o exemplo mencionado, deveríamos escolher o centróide _a_ como próxima posição em relação a _E_ e o centróide _i_ como próxima posição para _O_.
+
+> Tenha cuidado! Utilizei a matriz ```D_imagem``` como exemplo por ser mais fácil de visualizar. Na aplicação utiliza-se a matriz ```D```, que será definida abaixo.
+
 Ao definirmos ```D``` como a soma entre ```D_imagem``` e ```D_cores```, temos:
 ```
 D =
