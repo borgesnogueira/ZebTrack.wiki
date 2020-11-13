@@ -87,3 +87,12 @@ Para ```D_imagem```, temos nas linhas as posições dos centróides das bounding
 | _u_ |   53.6297 | 71.0665 |
 
 Essa tabela pode ser lida da seguinte forma (por exemplo): a posição da boundingbox _a_ está mais próxima da posição anterior _E_ (distância vale 11.9432) que da posição _O_ (distância vale 59.0589).
+
+Ao definirmos ```D``` como a soma entre ```D_imagem``` e ```D_cores```, temos:
+```
+D =
+
+   69.8753   62.7836
+   66.0718   99.9859
+  135.8154  137.7988
+```
