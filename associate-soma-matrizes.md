@@ -100,3 +100,4 @@ D =
    66.0718   99.9859
   135.8154  137.7988
 ```
+O processo de detecção seguinte indica que os centróides das ```boundingbox``` que melhor se aproximam das posições anteriores são os _a_ e _i_. Isso porque os menores elementos de distância são aqueles que se encontram nas posições _2,1_ (66.0718) e _1,2_ (62.7836). Note que, se checarmos essas posições na tabela ```D_imagem```, confirmaremos a escolha dos centróides.
